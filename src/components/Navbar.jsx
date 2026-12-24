@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 const navLinks = [
   { name: "Work", href: "#projects" },
   { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
+  { name: "Hackathons", href: "#hackathons" },
   { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
@@ -41,7 +43,7 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10 h-[68px] flex items-center justify-between">
         <a
-          href="#"
+          href="#top"
           className="text-2xl md:text-3xl leading-none"
           style={{ fontFamily: "var(--font-serif)" }}
           aria-label="Go to top"
@@ -52,7 +54,7 @@ const Navbar = () => {
           </em>
         </a>
 
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((l) => (
             <a
               key={l.name}
@@ -68,32 +70,42 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <a
             href="https://github.com/Muskan-wagh"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="transition-colors duration-200"
+            className="transition-colors duration-200 hover:text-[var(--accent)]"
             style={{ color: "var(--text-secondary)" }}
           >
             <FaGithub size={15} />
           </a>
           <a
-            href="https://www.linkedin.com/in/muskan-wagh-22b2b5325"
+            href="https://www.linkedin.com/in/muskan-wagh"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="transition-colors duration-200"
+            className="transition-colors duration-200 hover:text-[var(--accent)]"
             style={{ color: "var(--text-secondary)" }}
           >
             <FaLinkedin size={15} />
+          </a>
+          <a
+            href="https://leetcode.com/u/muskan_0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LeetCode"
+            className="transition-colors duration-200 hover:text-[var(--accent)]"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            <SiLeetcode size={15} />
           </a>
           <div className="w-px h-4" style={{ background: "var(--line)" }} />
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <ThemeToggle />
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -120,7 +132,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]"
+            className="lg:hidden overflow-hidden border-b border-[var(--line)] bg-[var(--paper)]"
             id="mobile-nav-menu"
           >
             <div className="px-6 pt-5 pb-7 flex flex-col gap-4">
@@ -150,16 +162,27 @@ const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: "var(--text-secondary)" }}
+                  aria-label="GitHub"
                 >
                   <FaGithub size={16} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/muskan-wagh-22b2b5325"
+                  href="https://www.linkedin.com/in/muskan-wagh"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: "var(--text-secondary)" }}
+                  aria-label="LinkedIn"
                 >
                   <FaLinkedin size={16} />
+                </a>
+                <a
+                  href="https://leetcode.com/u/muskan_0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--text-secondary)" }}
+                  aria-label="LeetCode"
+                >
+                  <SiLeetcode size={16} />
                 </a>
               </div>
             </div>

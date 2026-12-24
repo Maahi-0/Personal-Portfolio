@@ -1,10 +1,9 @@
-import React from "react";
 import { motion } from "framer-motion";
 
-const stats = [
-  { value: "3rd", label: "Year CS Student" },
-  { value: "4+", label: "Projects Built" },
-  { value: "2+", label: "Years Coding" },
+const facts = [
+  { value: "B.Tech", label: "Computer Science & Engineering" },
+  { value: "2027", label: "Expected Graduation" },
+  { value: "Indore", label: "India" },
 ];
 
 const About = () => {
@@ -23,13 +22,11 @@ const About = () => {
         >
           <span className="section-label">01 — About</span>
           <h2 className="section-title">
-            A brief account of the
+            Software engineering
             <br />
-            engineer behind the work.
+            through full-stack and cloud work.
           </h2>
         </motion.div>
-
-
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -40,33 +37,31 @@ const About = () => {
         >
           <div className="space-y-5 text-base md:text-lg leading-relaxed mb-10">
             <p>
-              I build modern web applications using{" "}
-              <span className="text-[var(--text-primary)] font-medium">React.js</span>{" "}
-              and{" "}
-              <span className="text-[var(--text-primary)] font-medium">Next.js</span>.
-              I enjoy turning ideas into clean, functional products and creating smooth
-              user experiences.
+              Currently a{" "}
+              <span className="text-[var(--text-primary)] font-medium">Full-Stack Developer at RoofOnClick (April 2026 — November 2026)</span>,
+              working on authentication and email verification, REST API performance with Redis caching, and React
+              component optimization.
             </p>
 
             <p>
-              I’m also exploring the backend side with technologies like MongoDB,
-              Express, and APIs so I can understand and build complete full-stack
-              applications.
+              Previously an{" "}
+              <span className="text-[var(--text-primary)] font-medium">AI/ML Intern at Coding Blocks (January 2026 — March 2026)</span>,
+              working on model training and evaluation alongside LLM API and retrieval-based workflows.
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--line)]">
-            {stats.map((stat, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[var(--line)]">
+            {facts.map((fact, i) => (
               <motion.div
-                key={i}
+                key={fact.label}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 + i * 0.08 }}
                 className="paper-block px-4 py-4"
               >
-                <div className="stat-number">{stat.value}</div>
-                <div className="meta-line mt-1">{stat.label}</div>
+                <div className="stat-number">{fact.value}</div>
+                <div className="meta-line mt-1">{fact.label}</div>
               </motion.div>
             ))}
           </div>

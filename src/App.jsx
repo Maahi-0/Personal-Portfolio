@@ -1,14 +1,15 @@
-import React, { Suspense, lazy } from "react";
+import { Suspense, lazy } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 
 const About = lazy(() => import("./components/About"));
 const Experience = lazy(() => import("./components/Experience"));
-const Certificates = lazy(() => import("./components/Certificates"));
 const Education = lazy(() => import("./components/Education"));
+const Hackathons = lazy(() => import("./components/Hackathons"));
 const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
+const Certificates = lazy(() => import("./components/Certificates"));
 const Contact = lazy(() => import("./components/Contact"));
 
 function App() {
@@ -20,10 +21,11 @@ function App() {
         <Suspense fallback={null}>
           <About />
           <Experience />
-          <Certificates />
           <Education />
+          <Hackathons />
           <Skills />
           <Projects />
+          <Certificates />
           <Contact />
         </Suspense>
       </main>

@@ -14,37 +14,35 @@
         <script>
             (() => {
                 try {
-                    var storedTheme = localStorage.getItem("theme");
-                    var preferredDark = window.matchMedia(
+                    const storedTheme = localStorage.getItem("theme");
+                    const preferredDark = window.matchMedia(
                         "(prefers-color-scheme: dark)",
                     ).matches;
-                    var isDark = storedTheme
+                    const isDark = storedTheme
                         ? storedTheme === "dark"
                         : preferredDark;
                     document.documentElement.classList.toggle("dark", isDark);
                 } catch (_) {}
             })();
         </script>
-        <title>Muskan Wagh | Portfolio</title>
+        <title>Muskan Wagh | Software Engineer</title>
         <meta
             name="description"
-            content="Portfolio of Muskan Wagh - Full Stack Developer & Aspiring Software Engineer"
+            content="Computer Science undergraduate graduating in 2027 with hands-on experience in full-stack and cloud development, authentication, access control, and secure API workflows."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Muskan Wagh | Portfolio" />
+        <meta property="og:title" content="Muskan Wagh | Software Engineer" />
         <meta
             property="og:description"
-            content="Full-stack developer portfolio featuring projects, experience, and certifications."
+            content="Full-stack and cloud development projects, experience, and hackathon participation."
         />
-        <meta property="og:image" content="/og-image.jpg" />
         <meta property="og:site_name" content="Muskan Wagh Portfolio" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Muskan Wagh | Portfolio" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Muskan Wagh | Software Engineer" />
         <meta
             name="twitter:description"
-            content="Full-stack developer portfolio featuring projects, experience, and certifications."
+            content="Full-stack and cloud development projects, experience, and hackathon participation."
         />
-        <meta name="twitter:image" content="/og-image.jpg" />
     </head>
 
     <body>

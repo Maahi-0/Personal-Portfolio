@@ -1,5 +1,5 @@
-import React from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 
 const Footer = () => {
   return (
@@ -27,13 +27,22 @@ const Footer = () => {
             <FaGithub size={15} />
           </a>
           <a
-            href="https://www.linkedin.com/in/muskan-wagh-22b2b5325"
+            href="https://www.linkedin.com/in/muskan-wagh"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="LinkedIn"
           >
             <FaLinkedin size={15} />
+          </a>
+          <a
+            href="https://leetcode.com/u/muskan_0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+            aria-label="LeetCode"
+          >
+            <SiLeetcode size={15} />
           </a>
         </div>
       </div>

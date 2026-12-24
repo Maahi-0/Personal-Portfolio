@@ -1,6 +1,6 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { FiArrowUpRight } from "react-icons/fi";
 
 const channels = [
@@ -8,20 +8,34 @@ const channels = [
     label: "Email",
     value: "muskanwagh1608@gmail.com",
     href: "mailto:muskanwagh1608@gmail.com",
-    icon: <FaEnvelope size={18} />,
+    icon: <FaEnvelope size={16} />,
   },
   {
     label: "LinkedIn",
-    value: "Muskan Wagh",
-    href: "https://www.linkedin.com/in/muskan-wagh-22b2b5325",
-    icon: <FaLinkedin size={18} />,
+    value: "linkedin.com/in/muskan-wagh",
+    href: "https://www.linkedin.com/in/muskan-wagh",
+    icon: <FaLinkedin size={16} />,
   },
   {
     label: "GitHub",
-    value: "Muskan-wagh",
+    value: "github.com/Muskan-wagh",
     href: "https://github.com/Muskan-wagh",
-    icon: <FaGithub size={18} />,
+    icon: <FaGithub size={16} />,
   },
+  {
+    label: "LeetCode",
+    value: "leetcode.com/u/muskan_0",
+    href: "https://leetcode.com/u/muskan_0/",
+    icon: <SiLeetcode size={16} />,
+  },
+];
+
+const profile = [
+  { label: "Degree", value: "B.Tech Computer Science & Engineering" },
+  { label: "University", value: "SAGE University, Indore" },
+  { label: "Graduation", value: "2027" },
+  { label: "Location", value: "Indore, India" },
+  { label: "Interests", value: "Software engineering, application security, reliable systems" },
 ];
 
 const Contact = () => {
@@ -39,69 +53,76 @@ const Contact = () => {
           className="mb-12 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div>
-            <span className="section-label">06 — Contact</span>
+            <span className="section-label">08 — Contact</span>
             <h2 className="section-title">
-              Open for
+              Get in
               <br />
-              thoughtful collaborations.
+              touch.
             </h2>
           </div>
           <p
             className="text-sm leading-relaxed max-w-xs"
             style={{ color: "var(--text-secondary)" }}
           >
-            Open to new opportunities, collaborations, and conversations. Drop
-            me a line — I reply within 24 hours.
+            Interested in software engineering, application security, and reliable systems.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-7">
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-4"
+            className="paper-block p-6 md:p-7"
           >
-            {channels.map((ch) => (
-              <a
-                key={ch.label}
-                href={ch.href}
-                target={ch.href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="paper-block group flex items-center gap-4 p-5 transition-colors duration-200"
-                aria-label={`Open ${ch.label}: ${ch.value}`}
-              >
-                <div
-                  className="w-10 h-10 border border-[var(--line)] flex items-center justify-center shrink-0 transition-colors duration-200"
-                  style={{
-                    background: "var(--card-bg)",
-                    color: "var(--text-secondary)",
-                  }}
+            <span className="meta-line" style={{ color: "var(--accent)" }}>
+              Contact Channels
+            </span>
+            <h3
+              className="text-3xl font-semibold mt-2 mb-4 text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              Reach out directly
+            </h3>
+
+            <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
+              {channels.map((ch) => (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  target={ch.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-4 transition-colors duration-200 hover:text-[var(--accent)]"
+                  aria-label={`Open ${ch.label}: ${ch.value}`}
                 >
-                  {ch.icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p
-                    className="meta-line mb-0.5"
-                    style={{ color: "var(--text-muted)" }}
+                  <span
+                    className="w-9 h-9 border flex items-center justify-center shrink-0"
+                    style={{
+                      background: "var(--paper)",
+                      borderColor: "var(--line)",
+                      color: "var(--text-secondary)",
+                    }}
                   >
-                    {ch.label}
-                  </p>
-                  <p
-                    className="text-sm truncate"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {ch.value}
-                  </p>
-                </div>
-                <FiArrowUpRight
-                  size={16}
-                  className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  style={{ color: "var(--accent)" }}
-                />
-              </a>
-            ))}
+                    {ch.icon}
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="meta-line block mb-0.5">{ch.label}</span>
+                    <span
+                      className="text-sm block truncate"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {ch.value}
+                    </span>
+                  </span>
+                  <FiArrowUpRight
+                    size={15}
+                    className="shrink-0 transition-opacity duration-200 opacity-60 group-hover:opacity-100"
+                    style={{ color: "var(--accent)" }}
+                  />
+                </a>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
@@ -109,26 +130,43 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="paper-block p-8 md:p-10 flex flex-col justify-between gap-8"
+            className="paper-block p-6 md:p-7 flex flex-col"
           >
-            <div>
-              <h3
-                className="text-4xl md:text-5xl font-semibold text-[var(--text-primary)] mb-4"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Want to collaborate?
-              </h3>
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                I&apos;m actively looking for new opportunities and would love
-                to talk about how I can contribute to your team or project.
-              </p>
-            </div>
-            <a
-              href="mailto:muskanwagh1608@gmail.com"
-              className="btn-primary self-start"
+            <span className="meta-line" style={{ color: "var(--accent)" }}>
+              Profile
+            </span>
+            <h3
+              className="text-3xl md:text-4xl font-semibold mt-2 mb-5 text-[var(--text-primary)]"
+              style={{ fontFamily: "var(--font-serif)" }}
             >
-              Send a Message <FiArrowUpRight size={16} />
-            </a>
+              Muskan Wagh
+            </h3>
+
+            <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
+              {profile.map((item) => (
+                <div
+                  key={item.label}
+                  className="py-3 flex flex-wrap items-baseline justify-between gap-2"
+                >
+                  <span className="meta-line">{item.label}</span>
+                  <span
+                    className="text-sm text-right"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {item.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-auto pt-6">
+              <a
+                href="mailto:muskanwagh1608@gmail.com"
+                className="btn-primary self-start"
+              >
+                Send an Email <FiArrowUpRight size={16} />
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>
